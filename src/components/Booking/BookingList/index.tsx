@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import BookingButton, { SlotAvaiable } from '../BookingButton'
 import { io, Socket } from 'socket.io-client'
 import SOCKET_EVENTS from '@/constants/SocketEvent.constant'
-import { toast } from 'react-toastify'
 import CustomCard from '@/components/common/Card'
 import BookingCardItem, { CardItem } from '../BookingCardItem'
+import { toast } from 'react-toastify'
 
 const BookingList = () => {
   const socketRef: React.MutableRefObject<Socket | null> = useRef(null)
   const accessToken =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlmNDU5MDMzIiwiZW1haWwiOiJtYW5od3VkYXlAZ21haWwuY29tIiwicGhvbmUiOm51bGwsIm5hbWUiOiJN4bqhbmggTmd1eeG7hW4iLCJqdGkiOiJiZmQ0Y2Y3MS02OGEwLTQwYTYtYWMzZC1kNWNiNTY3NDk1NmIiLCJhdmF0YXIiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NLb3Z3aWk3ZHJ3bFRqaVJhdVNGWk4zT3RKaWQ1S3FYX25la0tDTWNtd1dzeXdIb1E9czk2LWMiLCJ1c2VyUm9sZSI6W3sibmFtZSI6IlVTRVIiLCJyZXNvdXJjZVR5cGUiOm51bGwsInJlc291cmNlSWQiOm51bGx9XSwiaWF0IjoxNzU0Mjk4MjU4LCJleHAiOjE3NTQzMDU0NTh9.8NFXRVLuw6ojnB0RFDPvtOWXtJ-bpsOHyJKWzEsPI9w'
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Ijk4N2Y2YWU4IiwiZW1haWwiOiJtYW5od3VkYXlAZ21haWwuY29tIiwicGhvbmVOdW1iZXIiOm51bGwsIm5hbWUiOiJN4bqhbmggTmd1eeG7hW4iLCJqdGkiOiI5ODA1ZmJkOC01M2Q4LTQyN2ItYjE3Yi1kMjQwN2EwMGI4MGQiLCJhdmF0YXIiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NLb3Z3aWk3ZHJ3bFRqaVJhdVNGWk4zT3RKaWQ1S3FYX25la0tDTWNtd1dzeXdIb1E9czk2LWMiLCJyb2xlcyI6W3sicmVzb3VyY2VfdHlwZSI6bnVsbCwicmVzb3VyY2VfaWQiOm51bGwsInJvbGUiOiJVU0VSIn1dLCJpYXQiOjE3NTQ5MDcyNTgsImV4cCI6MTc1NDkxNDQ1OH0.bG7Ac7JEVi3BMCMrzXEuq-ojioD7w2HjlszR9Du8yAQ'
   const host = 'http://localhost:8000/booking'
 
   const [slots, setSlots] = useState<SlotAvaiable[]>([])
@@ -75,15 +75,15 @@ const BookingList = () => {
 
   return (
     <div className='booking-list h-96 mt-10'>
-      <div className='grid grid-cols-4 gap-4'>
-        <div className='col-span-3'>
+      <div className='grid grid-cols-7 gap-4'>
+        <div className='col-span-5'>
           <div className='container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4'>
             {slots?.map((slot, index) => (
               <BookingButton key={index} slot={slot} socket={socketRef.current} currentDate={date} slotId={slotId} />
             ))}
           </div>
         </div>
-        <div className='container h-[460px] overflow-y-auto'>
+        <div className='col-span-2 container h-[600px] overflow-y-auto'>
           <CustomCard
             title='Giỏ vé của bạn'
             description='Danh sách vé đã chọn'

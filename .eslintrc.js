@@ -40,6 +40,7 @@ module.exports = {
     node: true
   },
   rules: {
+    "@typescript-eslint/no-explicit-any": "off",
     'comma-dangle': 'off', // Tắt hoàn toàn rule này
     'jsx-a11y/anchor-is-valid': 'off',
     'jsx-a11y/no-noninteractive-tabindex': 'off',
